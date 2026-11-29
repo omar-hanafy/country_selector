@@ -1,29 +1,56 @@
-import 'package:flutter/material.dart';
+import 'package:circle_flags/circle_flags.dart';
 import 'package:country_selector/country_selector.dart';
+import 'package:country_selector/src/legacy_material.dart' hide InputDecoration;
 import 'package:country_selector/src/widgets/_no_result_view.dart';
 import 'package:country_selector/src/widgets/_search_box.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+// Exercise the decoration type that existing apps pass to both public factories.
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart' show InputDecoration;
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  testWidgets('sheet supports a host without an SDK Material surface', (
+    tester,
+  ) async {
+    IsoCode? selected;
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('ar'),
+        localizationsDelegates:
+            CountrySelectorLocalization.localizationsDelegates,
+        supportedLocales: CountrySelectorLocalization.supportedLocales,
+        home: CountrySelector.sheet(
+          countries: const [IsoCode.EG, IsoCode.FR],
+          onCountrySelected: (country) => selected = country,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final field = find.byType(TextField);
+    expect(Directionality.of(tester.element(field)), TextDirection.rtl);
+    await tester.enterText(field, 'مصر');
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ListTile, 'مصر'));
+    expect(selected, IsoCode.EG);
+  });
+
   runTests(isPage: true);
   runTests(isPage: false);
 }
 
 void runTests({required bool isPage}) {
-  group('CountrySelector', () {
+  group(isPage ? 'CountrySelector.page' : 'CountrySelector.sheet', () {
     Widget buildSelector({
       List<IsoCode> countries = IsoCode.values,
       List<IsoCode> favorites = const [],
       bool addFavoritesSeparator = true,
-      Function(IsoCode)? onCountrySelected,
+      ValueChanged<IsoCode>? onCountrySelected,
+      InputDecoration? searchBoxDecoration,
     }) {
       return MaterialApp(
         locale: const Locale('en', ''),
-        localizationsDelegates: const [
-          ...GlobalMaterialLocalizations.delegates,
-          CountrySelectorLocalization.delegate,
-        ],
+        localizationsDelegates:
+            CountrySelectorLocalization.localizationsDelegates,
         supportedLocales: const [Locale('en', '')],
         home: Scaffold(
           body: isPage
@@ -32,33 +59,68 @@ void runTests({required bool isPage}) {
                   countries: countries,
                   favoriteCountries: favorites,
                   addFavoritesSeparator: addFavoritesSeparator,
+                  searchBoxDecoration: searchBoxDecoration,
                 )
               : CountrySelector.sheet(
                   onCountrySelected: onCountrySelected ?? (c) {},
                   countries: countries,
                   favoriteCountries: favorites,
                   addFavoritesSeparator: addFavoritesSeparator,
+                  searchBoxDecoration: searchBoxDecoration,
                 ),
         ),
       );
     }
 
-    testWidgets('Should call callback when country is selected', (
+    testWidgets('accepts an SDK decoration and reports the selected ISO code', (
       tester,
     ) async {
-      bool called = false;
+      const decoration = InputDecoration(hintText: 'Find a country');
+      IsoCode? selected;
       await tester.pumpWidget(
         buildSelector(
-          onCountrySelected: (c) {
-            called = true;
-          },
+          countries: const [IsoCode.EG, IsoCode.FR],
+          searchBoxDecoration: decoration,
+          onCountrySelected: (country) => selected = country,
         ),
       );
       await tester.pumpAndSettle();
-      await tester.tap(find.byType(ListTile).first);
+      expect(
+        tester.widget<TextField>(find.byType(TextField)).decoration,
+        same(decoration),
+      );
+      await tester.tap(find.byKey(const ValueKey('FR')));
       await tester.pumpAndSettle();
 
-      expect(called, isTrue);
+      expect(selected, IsoCode.FR);
+    });
+
+    testWidgets('renders the requested country with its preloaded flag', (
+      tester,
+    ) async {
+      final messenger = tester.binding.defaultBinaryMessenger;
+      // circle_flags 5 and 6 call catchError on asset reads. The VM test
+      // handler's SynchronousFuture.catchError never completes, so deliver
+      // the actual asset bytes asynchronously as the platform does.
+      messenger.allMessagesHandler = (channel, handler, message) {
+        final reply =
+            handler?.call(message) ?? messenger.delegate.send(channel, message);
+        return channel == 'flutter/assets' ? Future.value(reply) : reply;
+      };
+      try {
+        await tester.runAsync(
+          () => CountrySelector.preloadFlags(isoCodes: const [IsoCode.EG]),
+        );
+      } finally {
+        messenger.allMessagesHandler = null;
+      }
+      await tester.pumpWidget(buildSelector(countries: const [IsoCode.EG]));
+      await tester.pumpAndSettle();
+
+      final flagFinder = find.byKey(const ValueKey('circle-flag-EG'));
+      final flag = tester.widget<CircleFlag>(flagFinder);
+      expect(flag.loader, same(CircleFlag(IsoCode.EG.name).loader));
+      expect(tester.getSize(flagFinder), const Size.square(40));
     });
 
     testWidgets('Should filter with text', (tester) async {
@@ -231,10 +293,8 @@ void runTests({required bool isPage}) {
         Widget buildWithLocale(Locale locale) {
           return MaterialApp(
             locale: locale,
-            localizationsDelegates: const [
-              ...GlobalMaterialLocalizations.delegates,
-              CountrySelectorLocalization.delegate,
-            ],
+            localizationsDelegates:
+                CountrySelectorLocalization.localizationsDelegates,
             supportedLocales: const [Locale('en'), Locale('ar')],
             home: Scaffold(
               body: isPage
@@ -250,16 +310,20 @@ void runTests({required bool isPage}) {
         final selectorFinder = isPage
             ? find.byType(CountrySelectorPage)
             : find.byType(CountrySelectorSheet);
-        final dynamic firstState = tester.state(selectorFinder);
-        final ChangeNotifier firstController =
-            firstState.controller as ChangeNotifier;
+        final firstController = tester
+            .state<CountrySelectorBaseState<CountrySelectorBase>>(
+              selectorFinder,
+            )
+            .controller;
 
         await tester.pumpWidget(buildWithLocale(const Locale('ar')));
         await tester.pumpAndSettle();
 
-        final dynamic secondState = tester.state(selectorFinder);
-        final ChangeNotifier secondController =
-            secondState.controller as ChangeNotifier;
+        final secondController = tester
+            .state<CountrySelectorBaseState<CountrySelectorBase>>(
+              selectorFinder,
+            )
+            .controller;
 
         expect(secondController, isNot(same(firstController)));
         expect(

@@ -1,6 +1,7 @@
 import 'package:country_selector/src/_country_selector_controller.dart';
+import 'package:country_selector/src/legacy_material.dart' show InputDecoration;
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:phone_numbers_parser/phone_numbers_parser.dart';
 
 abstract class CountrySelectorBase extends StatefulWidget {

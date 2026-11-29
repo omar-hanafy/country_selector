@@ -1,9 +1,9 @@
+import 'package:country_selector/src/legacy_material.dart';
 import 'package:country_selector/src/localization/localization.dart';
-import 'package:flutter/material.dart';
 
 class SearchBox extends StatefulWidget {
-  final Function(String) onChanged;
-  final Function() onSubmitted;
+  final ValueChanged<String> onChanged;
+  final VoidCallback onSubmitted;
   final bool autofocus;
   final InputDecoration? decoration;
   final TextStyle? style;

@@ -35,17 +35,16 @@ class SearchableCountry {
   String get formattedCountryDialingCode => '+ $dialCode';
 
   static final RegExp _whitespace = RegExp(r'\s+');
-  static final RegExp _specialChars =
-      RegExp(r'[^\p{L}\p{N}\s]', unicode: true);
+  static final RegExp _specialChars = RegExp(r'[^\p{L}\p{N}\s]', unicode: true);
   static final RegExp _arabicDiacritics = RegExp(
     r'[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]',
   );
 
   static const Map<IsoCode, List<String>> _extraShortKeys =
       <IsoCode, List<String>>{
-    IsoCode.US: <String>['usa'],
-    IsoCode.SA: <String>['ksa'],
-  };
+        IsoCode.US: <String>['usa'],
+        IsoCode.SA: <String>['ksa'],
+      };
 
   SearchableCountry._(
     this.isoCode,
@@ -93,8 +92,7 @@ class SearchableCountry {
       keys.add(isoKey);
     }
 
-    final tokens =
-        key.split(' ').where((token) => token.isNotEmpty).toList();
+    final tokens = key.split(' ').where((token) => token.isNotEmpty).toList();
     if (tokens.length >= 2) {
       final initials = tokens.map((token) => token[0]).join();
       if (initials.length >= 2) {

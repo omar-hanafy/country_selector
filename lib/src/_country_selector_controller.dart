@@ -1,7 +1,7 @@
 import 'package:country_selector/src/localization/localization.dart';
 import 'package:country_selector/src/search/country_finder.dart';
 import 'package:country_selector/src/search/searchable_country.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:phone_numbers_parser/phone_numbers_parser.dart';
 
 class CountrySelectorController with ChangeNotifier {

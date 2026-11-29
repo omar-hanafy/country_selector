@@ -1,5 +1,5 @@
 import 'package:country_selector/src/localization/localization.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 class NoResultView extends StatelessWidget {
   final String? title;

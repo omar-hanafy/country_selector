@@ -1,7 +1,7 @@
 import 'package:country_selector/src/country_selector_base.dart';
+import 'package:country_selector/src/legacy_material.dart';
 import 'package:country_selector/src/widgets/_country_list_view.dart';
 import 'package:country_selector/src/widgets/_search_box.dart';
-import 'package:flutter/material.dart';
 
 /// Displays a country selector with a search box at the top
 /// and a list of countries underneath.
@@ -33,7 +33,7 @@ class CountrySelectorSheetState
     extends CountrySelectorBaseState<CountrySelectorSheet> {
   @override
   Widget build(BuildContext context) {
-    return Column(
+    final content = Column(
       children: [
         const SizedBox(height: 6),
         Container(
@@ -82,5 +82,11 @@ class CountrySelectorSheetState
         ),
       ],
     );
+    // An extracted Material host has its own ink surface. SDK controls need
+    // an SDK Material ancestor for text input and list tile ink.
+    if (Material.maybeOf(context) == null) {
+      return Material(type: MaterialType.transparency, child: content);
+    }
+    return content;
   }
 }

@@ -1,6 +1,5 @@
 import 'package:country_selector/country_selector.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:country_selector/src/legacy_material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Locks the exclusion in place: the selector must never surface an excluded
@@ -12,10 +11,8 @@ void main() {
   }) {
     return MaterialApp(
       locale: const Locale('en', ''),
-      localizationsDelegates: const [
-        ...GlobalMaterialLocalizations.delegates,
-        CountrySelectorLocalization.delegate,
-      ],
+      localizationsDelegates:
+          CountrySelectorLocalization.localizationsDelegates,
       supportedLocales: const [Locale('en', '')],
       home: Scaffold(
         body: CountrySelector.sheet(

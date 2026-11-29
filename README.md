@@ -16,13 +16,14 @@ A highly customizable and localized country selector for Flutter, featuring fuzz
 
 ## Installation
 
-Add the following to your `pubspec.yaml`:
+Install this fork from GitHub. It supports Flutter 3.38.5 and later.
 
 ```yaml
 dependencies:
-  country_selector: ^1.0.0
-  flutter_localizations:
-    sdk: flutter
+  country_selector:
+    git:
+      url: https://github.com/omar-hanafy/country_selector
+      ref: main
 ```
 
 ## Usage
@@ -85,27 +86,45 @@ void showCountrySheet(BuildContext context) {
 
 ### Localization
 
-To enable localizations, add the delegates to your `MaterialApp`:
+The selector provides English and Arabic country names and search messages.
+An SDK Material app can use its generated delegates and locale list:
 
 ```dart
 import 'package:country_selector/country_selector.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter/material.dart';
 
 MaterialApp(
-  localizationsDelegates: [
-    CountrySelectorLocalization.delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-  ],
-  supportedLocales: [
-    Locale('en', ''),
-    Locale('ar', ''),
-    // ... other locales
-  ],
+  localizationsDelegates: CountrySelectorLocalization.localizationsDelegates,
+  supportedLocales: CountrySelectorLocalization.supportedLocales,
   // ...
 )
 ```
+
+### Apps using the standalone Material library
+
+On Flutter 3.50, an app using `package:material_ui` can host the selector with
+Flutter's compatibility bridge. Install the app's Material delegates and the
+selector delegate, then wrap the navigator. Pages and modal sheets can then
+read SDK localizations and the colors and text styles mapped by the bridge.
+
+```dart
+import 'package:country_selector/country_selector.dart';
+import 'package:material_ui/material_ui.dart';
+
+MaterialApp(
+  localizationsDelegates: const [
+    ...GlobalMaterialLocalizations.delegates,
+    CountrySelectorLocalization.delegate,
+  ],
+  supportedLocales: CountrySelectorLocalization.supportedLocales,
+  builder: (context, child) => MaterialUiCompatibilityBridge(child: child!),
+  // ...
+)
+```
+
+If you set `searchBoxDecoration`, use `InputDecoration` from
+`package:flutter/material.dart`. The selector keeps this SDK type for existing
+callers on both the minimum and current Flutter versions.
 
 ### Customization
 
@@ -128,13 +147,13 @@ CountrySelector.page(
 
 ## Performance
 
-The package includes a `preloadFlags` method (useful for web) to download flag assets into memory:
+Call `preloadFlags` with the countries you expect to show, or omit `isoCodes`
+to preload the full list:
 
 ```dart
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  // Optional: Preload flags for smoother web experience
-  await CountrySelector.preloadFlags(); 
+  await CountrySelector.preloadFlags(isoCodes: [IsoCode.EG, IsoCode.GB]);
   runApp(MyApp());
 }
 ```
