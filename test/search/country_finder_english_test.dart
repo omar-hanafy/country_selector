@@ -147,32 +147,42 @@ void main() {
 
   group('CountryFinder - English - No-Space Queries', () {
     test('"unitedstates" matches "United States"', () {
-      final results =
-          finder.whereText(text: 'unitedstates', countries: countries);
+      final results = finder.whereText(
+        text: 'unitedstates',
+        countries: countries,
+      );
       expect(results.first.isoCode, equals(IsoCode.US));
     });
 
     test('"unitedkingdom" matches "United Kingdom"', () {
-      final results =
-          finder.whereText(text: 'unitedkingdom', countries: countries);
+      final results = finder.whereText(
+        text: 'unitedkingdom',
+        countries: countries,
+      );
       expect(results.first.isoCode, equals(IsoCode.GB));
     });
 
     test('"saudiarabia" matches "Saudi Arabia"', () {
-      final results =
-          finder.whereText(text: 'saudiarabia', countries: countries);
+      final results = finder.whereText(
+        text: 'saudiarabia',
+        countries: countries,
+      );
       expect(results.first.isoCode, equals(IsoCode.SA));
     });
 
     test('"newzealand" matches "New Zealand"', () {
-      final results =
-          finder.whereText(text: 'newzealand', countries: countries);
+      final results = finder.whereText(
+        text: 'newzealand',
+        countries: countries,
+      );
       expect(results.first.isoCode, equals(IsoCode.NZ));
     });
 
     test('"papuanewguinea" matches "Papua New Guinea"', () {
-      final results =
-          finder.whereText(text: 'papuanewguinea', countries: countries);
+      final results = finder.whereText(
+        text: 'papuanewguinea',
+        countries: countries,
+      );
       expect(results.first.isoCode, equals(IsoCode.PG));
     });
   });
@@ -210,50 +220,66 @@ void main() {
 
   group('CountryFinder - English - Punctuation Handling', () {
     test('"Guinea-Bissau" matches with hyphen', () {
-      final results =
-          finder.whereText(text: 'Guinea-Bissau', countries: countries);
+      final results = finder.whereText(
+        text: 'Guinea-Bissau',
+        countries: countries,
+      );
       expect(results.first.isoCode, equals(IsoCode.GW));
     });
 
     test('"Guinea Bissau" matches without hyphen', () {
-      final results =
-          finder.whereText(text: 'Guinea Bissau', countries: countries);
+      final results = finder.whereText(
+        text: 'Guinea Bissau',
+        countries: countries,
+      );
       expect(results.first.isoCode, equals(IsoCode.GW));
     });
 
     test('"guineabissau" matches without hyphen or space', () {
-      final results =
-          finder.whereText(text: 'guineabissau', countries: countries);
+      final results = finder.whereText(
+        text: 'guineabissau',
+        countries: countries,
+      );
       expect(results.first.isoCode, equals(IsoCode.GW));
     });
 
     test('"Timor-Leste" matches with hyphen', () {
-      final results =
-          finder.whereText(text: 'Timor-Leste', countries: countries);
+      final results = finder.whereText(
+        text: 'Timor-Leste',
+        countries: countries,
+      );
       expect(results.first.isoCode, equals(IsoCode.TL));
     });
 
     test('"Timor Leste" matches without hyphen', () {
-      final results =
-          finder.whereText(text: 'Timor Leste', countries: countries);
+      final results = finder.whereText(
+        text: 'Timor Leste',
+        countries: countries,
+      );
       expect(results.first.isoCode, equals(IsoCode.TL));
     });
 
     test('"timorleste" matches without hyphen or space', () {
-      final results =
-          finder.whereText(text: 'timorleste', countries: countries);
+      final results = finder.whereText(
+        text: 'timorleste',
+        countries: countries,
+      );
       expect(results.first.isoCode, equals(IsoCode.TL));
     });
 
     test('"Bosnia and Herzegovina" matches with "and"', () {
-      final results =
-          finder.whereText(text: 'Bosnia and Herzegovina', countries: countries);
+      final results = finder.whereText(
+        text: 'Bosnia and Herzegovina',
+        countries: countries,
+      );
       expect(results.first.isoCode, equals(IsoCode.BA));
     });
 
     test('"bosnia herzegovina" matches without "and"', () {
-      final results =
-          finder.whereText(text: 'bosnia herzegovina', countries: countries);
+      final results = finder.whereText(
+        text: 'bosnia herzegovina',
+        countries: countries,
+      );
       expect(results.first.isoCode, equals(IsoCode.BA));
     });
   });
@@ -378,44 +404,55 @@ void main() {
 
   group('CountryFinder - English - Multi-Word Queries', () {
     test('"united arab" matches United Arab Emirates', () {
-      final results =
-          finder.whereText(text: 'united arab', countries: countries);
+      final results = finder.whereText(
+        text: 'united arab',
+        countries: countries,
+      );
       expect(results.first.isoCode, equals(IsoCode.AE));
     });
 
     test('"south korea" matches South Korea', () {
-      final results =
-          finder.whereText(text: 'south korea', countries: countries);
+      final results = finder.whereText(
+        text: 'south korea',
+        countries: countries,
+      );
       expect(results.first.isoCode, equals(IsoCode.KR));
     });
 
     test('"north korea" matches North Korea', () {
-      final results =
-          finder.whereText(text: 'north korea', countries: countries);
+      final results = finder.whereText(
+        text: 'north korea',
+        countries: countries,
+      );
       expect(results.first.isoCode, equals(IsoCode.KP));
     });
 
     test('"south africa" matches South Africa', () {
-      final results =
-          finder.whereText(text: 'south africa', countries: countries);
+      final results = finder.whereText(
+        text: 'south africa',
+        countries: countries,
+      );
       expect(results.first.isoCode, equals(IsoCode.ZA));
     });
 
     test('"sri lanka" matches Sri Lanka', () {
-      final results =
-          finder.whereText(text: 'sri lanka', countries: countries);
+      final results = finder.whereText(text: 'sri lanka', countries: countries);
       expect(results.first.isoCode, equals(IsoCode.LK));
     });
 
     test('"el salvador" matches El Salvador', () {
-      final results =
-          finder.whereText(text: 'el salvador', countries: countries);
+      final results = finder.whereText(
+        text: 'el salvador',
+        countries: countries,
+      );
       expect(results.first.isoCode, equals(IsoCode.SV));
     });
 
     test('"costa rica" matches Costa Rica', () {
-      final results =
-          finder.whereText(text: 'costa rica', countries: countries);
+      final results = finder.whereText(
+        text: 'costa rica',
+        countries: countries,
+      );
       expect(results.first.isoCode, equals(IsoCode.CR));
     });
   });
@@ -478,8 +515,7 @@ void main() {
 
   group('CountryFinder - English - No Results', () {
     test('completely unrelated query returns empty', () {
-      final results =
-          finder.whereText(text: 'xyzabc123', countries: countries);
+      final results = finder.whereText(text: 'xyzabc123', countries: countries);
       expect(results, isEmpty);
     });
 

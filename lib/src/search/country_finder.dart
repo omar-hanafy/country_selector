@@ -1,9 +1,8 @@
-// responsible of searching through the country list
-
 import 'package:country_selector/src/search/searchable_country.dart';
 import 'package:phone_numbers_parser/phone_numbers_parser.dart';
 import 'package:string_search_algorithms/string_search_algorithms.dart';
 
+/// Search over localized country names, ISO codes and dialing codes.
 class CountryFinder {
   CountryFinder({
     this.strictAlgorithm = SearchAlgorithm.boyerMoore,
@@ -26,9 +25,7 @@ class CountryFinder {
         bigramCapacity: 512,
         ngramCapacity: 512,
       ),
-      algorithms: AlgorithmOptions(
-        ngramSize: 3,
-      ),
+      algorithms: AlgorithmOptions(ngramSize: 3),
     ),
   );
 
@@ -36,6 +33,7 @@ class CountryFinder {
     return SearchableCountry.buildSearchKey(input);
   }
 
+  /// Matches [text] in [countries], placing exact ISO codes before initials.
   List<SearchableCountry> whereText({
     required String text,
     required List<SearchableCountry> countries,
@@ -64,10 +62,9 @@ class CountryFinder {
     int computeSortScore(SearchableCountry c) =>
         c.dialCode.startsWith(countryCallingCode) ? 0 : 1;
 
-    final out = countries
-        .where((c) => c.dialCode.contains(countryCallingCode))
-        .toList()
-      ..sort((a, b) => computeSortScore(a) - computeSortScore(b));
+    final out =
+        countries.where((c) => c.dialCode.contains(countryCallingCode)).toList()
+          ..sort((a, b) => computeSortScore(a) - computeSortScore(b));
 
     return out.length > maxResults ? out.sublist(0, maxResults) : out;
   }
@@ -151,8 +148,8 @@ class CountryFinder {
     final compiledNoSpaces = qNoSpaces.isEmpty
         ? null
         : (qNoSpaces == q
-            ? compiled
-            : _search.compile(qNoSpaces, algorithm: strictAlgorithm));
+              ? compiled
+              : _search.compile(qNoSpaces, algorithm: strictAlgorithm));
 
     final strict = <({SearchableCountry country, int index, bool prefix})>[];
 
@@ -178,14 +175,15 @@ class CountryFinder {
       return a.country.searchKey.length.compareTo(b.country.searchKey.length);
     });
 
-    final strictCountries =
-        strict.map((e) => e.country).toList(growable: false);
+    final strictCountries = strict
+        .map((e) => e.country)
+        .toList(growable: false);
 
     final results = <SearchableCountry>[];
     final seen = <IsoCode>{};
 
-    void addUnique(List<SearchableCountry> list) {
-      for (final c in list) {
+    void addUnique(Iterable<SearchableCountry> matches) {
+      for (final c in matches) {
         if (seen.add(c.isoCode)) {
           results.add(c);
         }
@@ -198,6 +196,10 @@ class CountryFinder {
     }
 
     if (qNoSpaces.length <= 2) {
+      final isoCode = qNoSpaces.toUpperCase();
+      addUnique(
+        shortKeyMatches.where((country) => country.isoCode.name == isoCode),
+      );
       addUnique(shortKeyMatches);
     }
 

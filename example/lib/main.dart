@@ -1,6 +1,7 @@
 import 'package:country_selector/country_selector.dart';
+// Use the same SDK Material types as apps on the selector's minimum Flutter.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 
 void main() {
   runApp(const CountrySelectorExampleApp());
@@ -14,11 +15,9 @@ class CountrySelectorExampleApp extends StatelessWidget {
     return MaterialApp(
       title: 'Country Selector Example',
       theme: ThemeData.light(),
-      localizationsDelegates: const [
-        ...GlobalMaterialLocalizations.delegates,
-        CountrySelectorLocalization.delegate,
-      ],
-      supportedLocales: const [Locale('ar')],
+      localizationsDelegates:
+          CountrySelectorLocalization.localizationsDelegates,
+      supportedLocales: CountrySelectorLocalization.supportedLocales,
       home: const CountrySelectorHome(),
     );
   }

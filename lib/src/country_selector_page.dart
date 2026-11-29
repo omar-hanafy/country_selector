@@ -1,10 +1,10 @@
 import 'package:country_selector/src/country_selector_base.dart';
+import 'package:country_selector/src/legacy_material.dart';
 import 'package:country_selector/src/localization/localization.dart';
 import 'package:country_selector/src/widgets/_country_list_view.dart';
 import 'package:country_selector/src/widgets/_search_box.dart';
-import 'package:flutter/material.dart';
 
-/// Same as [CountrySelectorSheet] but designed as a full page
+/// Shows a full-screen country picker with a search field in the app bar.
 class CountrySelectorPage extends CountrySelectorBase {
   const CountrySelectorPage({
     super.key,

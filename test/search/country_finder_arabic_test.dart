@@ -315,23 +315,31 @@ void main() {
   group('CountryFinder - Arabic - Gulf Countries', () {
     test('"الخليج" related searches find Gulf countries', () {
       // Test that major Gulf countries are findable
-      final uaeResults =
-          finder.whereText(text: 'الإمارات', countries: countries);
+      final uaeResults = finder.whereText(
+        text: 'الإمارات',
+        countries: countries,
+      );
       expect(uaeResults.first.isoCode, equals(IsoCode.AE));
 
-      final saudiResults =
-          finder.whereText(text: 'السعودية', countries: countries);
+      final saudiResults = finder.whereText(
+        text: 'السعودية',
+        countries: countries,
+      );
       expect(saudiResults.first.isoCode, equals(IsoCode.SA));
 
-      final kuwaitResults =
-          finder.whereText(text: 'الكويت', countries: countries);
+      final kuwaitResults = finder.whereText(
+        text: 'الكويت',
+        countries: countries,
+      );
       expect(kuwaitResults.first.isoCode, equals(IsoCode.KW));
 
       final qatarResults = finder.whereText(text: 'قطر', countries: countries);
       expect(qatarResults.first.isoCode, equals(IsoCode.QA));
 
-      final bahrainResults =
-          finder.whereText(text: 'البحرين', countries: countries);
+      final bahrainResults = finder.whereText(
+        text: 'البحرين',
+        countries: countries,
+      );
       expect(bahrainResults.first.isoCode, equals(IsoCode.BH));
 
       final omanResults = finder.whereText(text: 'عمان', countries: countries);
@@ -341,23 +349,34 @@ void main() {
 
   group('CountryFinder - Arabic - Levant Countries', () {
     test('Levant countries are findable', () {
-      final jordanResults =
-          finder.whereText(text: 'الأردن', countries: countries);
+      final jordanResults = finder.whereText(
+        text: 'الأردن',
+        countries: countries,
+      );
       expect(jordanResults.first.isoCode, equals(IsoCode.JO));
 
-      final lebanonResults =
-          finder.whereText(text: 'لبنان', countries: countries);
+      final lebanonResults = finder.whereText(
+        text: 'لبنان',
+        countries: countries,
+      );
       expect(lebanonResults.first.isoCode, equals(IsoCode.LB));
 
-      final syriaResults =
-          finder.whereText(text: 'سوريا', countries: countries);
+      final syriaResults = finder.whereText(
+        text: 'سوريا',
+        countries: countries,
+      );
       expect(syriaResults.first.isoCode, equals(IsoCode.SY));
 
-      final palestineResults =
-          finder.whereText(text: 'فلسطين', countries: countries);
+      final palestineResults = finder.whereText(
+        text: 'فلسطين',
+        countries: countries,
+      );
       expect(palestineResults.first.isoCode, equals(IsoCode.PS));
 
-      final iraqResults = finder.whereText(text: 'العراق', countries: countries);
+      final iraqResults = finder.whereText(
+        text: 'العراق',
+        countries: countries,
+      );
       expect(iraqResults.first.isoCode, equals(IsoCode.IQ));
     });
   });
@@ -367,31 +386,44 @@ void main() {
       final egyptResults = finder.whereText(text: 'مصر', countries: countries);
       expect(egyptResults.first.isoCode, equals(IsoCode.EG));
 
-      final algeriaResults =
-          finder.whereText(text: 'الجزائر', countries: countries);
+      final algeriaResults = finder.whereText(
+        text: 'الجزائر',
+        countries: countries,
+      );
       expect(algeriaResults.first.isoCode, equals(IsoCode.DZ));
 
-      final moroccoResults =
-          finder.whereText(text: 'المغرب', countries: countries);
+      final moroccoResults = finder.whereText(
+        text: 'المغرب',
+        countries: countries,
+      );
       expect(moroccoResults.first.isoCode, equals(IsoCode.MA));
 
-      final tunisiaResults =
-          finder.whereText(text: 'تونس', countries: countries);
+      final tunisiaResults = finder.whereText(
+        text: 'تونس',
+        countries: countries,
+      );
       expect(tunisiaResults.first.isoCode, equals(IsoCode.TN));
 
-      final libyaResults = finder.whereText(text: 'ليبيا', countries: countries);
+      final libyaResults = finder.whereText(
+        text: 'ليبيا',
+        countries: countries,
+      );
       expect(libyaResults.first.isoCode, equals(IsoCode.LY));
 
-      final sudanResults =
-          finder.whereText(text: 'السودان', countries: countries);
+      final sudanResults = finder.whereText(
+        text: 'السودان',
+        countries: countries,
+      );
       expect(sudanResults.first.isoCode, equals(IsoCode.SD));
     });
   });
 
   group('CountryFinder - Arabic - No Results', () {
     test('completely unrelated query returns empty', () {
-      final results =
-          finder.whereText(text: 'xyzاختبار123', countries: countries);
+      final results = finder.whereText(
+        text: 'xyzاختبار123',
+        countries: countries,
+      );
       expect(results, isEmpty);
     });
 

@@ -1,11 +1,11 @@
 import 'package:circle_flags/circle_flags.dart';
+import 'package:country_selector/src/legacy_material.dart';
 import 'package:country_selector/src/search/searchable_country.dart';
 import 'package:country_selector/src/widgets/_no_result_view.dart';
-import 'package:flutter/material.dart';
 
 class CountryListView extends StatelessWidget {
   /// Callback function triggered when user select a country
-  final Function(SearchableCountry) onTap;
+  final ValueChanged<SearchableCountry> onTap;
 
   /// List of countries to display
   final List<SearchableCountry> countries;

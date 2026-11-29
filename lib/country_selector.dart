@@ -3,8 +3,9 @@ library;
 import 'package:circle_flags/circle_flags.dart';
 import 'package:country_selector/src/country_selector_page.dart';
 import 'package:country_selector/src/country_selector_sheet.dart';
+import 'package:country_selector/src/legacy_material.dart' show InputDecoration;
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:phone_numbers_parser/phone_numbers_parser.dart';
 
 export 'package:phone_numbers_parser/phone_numbers_parser.dart' show IsoCode;
@@ -15,12 +16,10 @@ export 'src/country_selector_sheet.dart';
 export 'src/localization/localization.dart';
 
 abstract class CountrySelector {
-  /// on the web, will download flag assets in memory.
-  /// If you do not specify an iso code, will download all flag assets.
-  static Future<void> preloadFlags({Iterable<IsoCode>? isoCodes}) {
-    isoCodes ??= IsoCode.values;
-
-    return CircleFlag.preload(isoCodes.map((isoCode) => isoCode.name));
+  /// Preloads flag assets for [isoCodes], or for every ISO code when omitted.
+  static Future<void> preloadFlags({Iterable<IsoCode>? isoCodes}) async {
+    final countries = isoCodes ?? IsoCode.values;
+    await CircleFlag.preload(countries.map((isoCode) => isoCode.name));
   }
 
   /// Use [CountrySelector.page] if you need to show the selector inside
