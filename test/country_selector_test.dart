@@ -103,9 +103,12 @@ void runTests({required bool isPage}) {
       // handler's SynchronousFuture.catchError never completes, so deliver
       // the actual asset bytes asynchronously as the platform does.
       messenger.allMessagesHandler = (channel, handler, message) {
-        final reply =
-            handler?.call(message) ?? messenger.delegate.send(channel, message);
-        return channel == 'flutter/assets' ? Future.value(reply) : reply;
+        final reply = handler != null
+            ? handler(message)
+            : messenger.delegate.send(channel, message);
+        return channel == 'flutter/assets' && reply != null
+            ? Future.value(reply)
+            : reply;
       };
       try {
         await tester.runAsync(
