@@ -30,7 +30,11 @@ jobs:
         if: matrix.flutter == '3.50.1'
         run: |
           flutter gen-l10n
-          git diff --exit-code -- lib/src/localization/generated untranslated-messages.txt
+          changes=$(git status --porcelain --untracked-files=all -- lib/src/localization/generated untranslated-messages.txt)
+          if [[ -n "$changes" ]]; then
+            printf '%s\n' "$changes"
+            exit 1
+          fi
           dart format --output=none --set-exit-if-changed lib test example/lib example/test
       - run: flutter analyze --no-pub
       - run: flutter test --no-pub
