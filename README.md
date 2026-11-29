@@ -87,7 +87,7 @@ void showCountrySheet(BuildContext context) {
 ### Localization
 
 The selector provides English and Arabic country names and search messages.
-An SDK Material app can use its generated delegates and locale list:
+Pass its generated delegates and locale list directly to an SDK `MaterialApp`.
 
 ```dart
 import 'package:country_selector/country_selector.dart';
@@ -147,8 +147,8 @@ CountrySelector.page(
 
 ## Performance
 
-Call `preloadFlags` with the countries you expect to show, or omit `isoCodes`
-to preload the full list:
+Pass the countries you expect to show to `preloadFlags`. Omitting `isoCodes`
+preloads the full list.
 
 ```dart
 void main() async {
